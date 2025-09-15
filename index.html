@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>KOPITAM ART - Vector Art Link Tree</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap");
+      body {
+        font-family: "Poppins", sans-serif;
+      }
+
+      .card-hover {
+        transition: all 0.3s ease;
+      }
+
+      .card-hover:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+      }
+
+      .floating {
+        animation: floating 3s ease-in-out infinite;
+      }
+
+      @keyframes floating {
+        0%,
+        100% {
+          transform: translateY(0px);
+        }
+        50% {
+          transform: translateY(-10px);
+        }
+      }
+
+      .glow {
+        box-shadow: 0 0 20px rgba(102, 126, 234, 0.3);
+      }
+
+      .coffee-steam {
+        position: relative;
+      }
+
+      .coffee-steam::before {
+        content: "☕";
+        position: absolute;
+        top: -10px;
+        right: -10px;
+        font-size: 20px;
+        animation: steam 2s ease-in-out infinite;
+      }
+
+      @keyframes steam {
+        0%,
+        100% {
+          opacity: 0.7;
+          transform: translateY(0px);
+        }
+        50% {
+          opacity: 1;
+          transform: translateY(-5px);
+        }
+      }
+
+      .portfolio-item {
+        position: relative;
+        overflow: hidden;
+        border-radius: 12px;
+        cursor: pointer;
+      }
+
+      .portfolio-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: linear-gradient(
+          45deg,
+          rgba(102, 126, 234, 0.9),
+          rgba(118, 75, 162, 0.9)
+        );
+        opacity: 0;
+        transition: opacity 0.3s ease;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-weight: 600;
+      }
+
+      .portfolio-item:hover .portfolio-overlay {
+        opacity: 1;
+      }
+
+      .social-btn {
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+      }
+
+      .social-btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+      }
+    </style>
+  </head>
+  <body class="min-h-screen py-8 px-4" style="background-image: url('image/ty.jpg'); background-size: cover; background-attachment: fixed;">
+    <div class="max-w-sm mx-auto px-4">
+      <!-- Profile Section -->
+      <div class="text-center mb-8 bg-white/80 backdrop-blur-lg rounded-2xl p-6 shadow-xl">
+        <div class="relative inline-block mb-4">
+          <div
+            class="w-32 h-32 bg-white rounded-full flex items-center justify-center shadow-2xl glow floating coffee-steam"
+          >
+            <img src="image/profile.jpg" alt="Profile Picture" class="w-full h-full object-cover rounded-full" />
+          </div>
+          <div
+            class="absolute -bottom-2 -right-2 w-8 h-8 bg-green-500 rounded-full flex items-center justify-center shadow-lg"
+          >
+            <i class="fas fa-check text-white text-sm"></i>
+          </div>
+        </div>
+        <h1 class="text-3xl font-bold text-green-500 mb-2">KOPITAM ART</h1>
+        <p class="text-blue-700 mb-4">✨ Vector Art & Design ✨</p>
+        
+      </div>
+<!-- Social Media Section -->
+<div class="mb-8 bg-white/95 backdrop-blur-sm rounded-2xl p-6 shadow-xl">
+  <h2 class="text-green-500 text-xl font-semibold mb-4 text-center">
+    <i class="fas fa-share-alt mr-2"></i>Follow Kami
+  </h2>
+  <div class="flex justify-center space-x-4">
+    <!-- Instagram Button -->
+    <a
+      href="https://www.instagram.com/kopitamart/"
+      onclick="handleLinkClick('Instagram')"
+      class="social-btn bg-gradient-to-r from-pink-500 to-orange-500 w-16 h-16 rounded-full flex items-center justify-center shadow-lg"
+    >
+      <i class="fab fa-instagram text-white text-2xl"></i>
+    </a>
+
+    <!-- Facebook Button -->
+    <a
+      href="https://www.facebook.com/profile.php?id=100074566427341"
+      onclick="handleLinkClick('Facebook')"
+      class="social-btn bg-gradient-to-r from-blue-600 to-blue-700 w-16 h-16 rounded-full flex items-center justify-center shadow-lg"
+    >
+      <i class="fab fa-facebook-f text-white text-2xl"></i>
+    </a>
+
+    <!-- TikTok Button -->
+    <a
+      href="#"
+      onclick="handleLinkClick('TikTok')"
+      class="social-btn bg-gradient-to-r from-black to-gray-800 w-16 h-16 rounded-full flex items-center justify-center shadow-lg"
+    >
+      <i class="fab fa-tiktok text-white text-2xl"></i>
+    </a>
+
+  
+  </div>
+
+
+    
+  </div>
+</div>
+      <!-- About Section -->
+      <div class="mb-8 bg-white/80 backdrop-blur-lg rounded-2xl p-6 shadow-xl">
+        <h2 class="text-green-500 text-xl font-semibold mb-4 text-center">
+          <i class="fas fa-info-circle mr-2"></i>Tentang Kami
+        </h2>
+        <div class="bg-white/95 backdrop-blur-sm rounded-2xl p-6 shadow-xl">
+          <p class="text-gray-700 text-sm leading-relaxed mb-4">
+            <span class="font-semibold text-purple-600">KOPITAM ART</span>
+            dalah buah dari iseng-iseng berhadiah kami.
+            Kopitamart menjadi jalan bagi kami mengksplorasi seni.
+            ‌Kopitamart awal dari keberanian-keberanian kecil kami.
+            ‌Kopitamart berikhtiar menjadi pengingat, dalam proses merekam setiap momen haru, sedih, bahagia, dan bangga setiap pelanggan kami.
+            Kopitamart, 2021
+          </p>
+          <div class="grid grid-cols-2 gap-3">
+            <div
+              class="bg-gradient-to-r from-purple-100 to-pink-100 rounded-lg p-3 text-center"
+            >
+              <div class="text-2xl font-bold text-purple-600">4+</div>
+              <div class="text-xs text-purple-700">Tahun Pengalaman</div>
+            </div>
+            <div
+              class="bg-gradient-to-r from-blue-100 to-indigo-100 rounded-lg p-3 text-center"
+            >
+              <div class="text-2xl font-bold text-blue-600">200+</div>
+              <div class="text-xs text-blue-700">Project Selesai</div>
+            </div>
+            
+          </div>
+        </div>
+      </div>
+
+      <!-- Portfolio Section -->
+      <div class="mb-8 bg-white/80 backdrop-blur-lg rounded-2xl p-6 shadow-xl">
+        <h2 class="text-green-500 text-xl font-semibold mb-4 text-center">
+          <i class="fas fa-images mr-2"></i>Portfolio Terbaru
+        </h2>
+        <div class="grid grid-cols-2 gap-4 mb-4">
+           
+          <!-- Portfolio Item 1 -->
+          <div class="portfolio-item bg-white rounded-xl shadow-lg">
+            <img src="image/prewed.jpg" alt="Logo Design" class="w-full h-full object-cover aspect-square rounded-xl" />
+            <div class="portfolio-overlay">
+              <span>Bersama orang tersayang</span>
+            </div>
+          </div>
+
+          <!-- Portfolio Item 2 -->
+          <div class="portfolio-item bg-white rounded-xl shadow-lg">
+            <img src="image/pintuair.jpg" alt="App Icon" class="w-full h-full object-cover aspect-square rounded-xl" />
+            <div class="portfolio-overlay">
+              <span>Momen tempat Kerja</span>
+            </div>
+          </div>
+
+          <!-- Portfolio Item 3 -->
+          <div class="portfolio-item bg-white rounded-xl shadow-lg">
+            <img src="image/personal.jpg" alt="Illustration" class="w-full h-full object-cover aspect-square rounded-xl" />
+            <div class="portfolio-overlay">
+              <span>Personal</span>
+            </div>
+          </div>
+
+          <!-- Portfolio Item 4 -->
+          <div class="portfolio-item bg-white rounded-xl shadow-lg">
+            <img src="image/tunangan.jpg" alt="Brand Identity" class="w-full h-full object-cover aspect-square rounded-xl" />
+            <div class="portfolio-overlay">
+              <span>Momen Tunangan</span>
+            </div>
+          </div>
+          
+          <!-- Portfolio Item 6 -->
+          <div class="portfolio-item bg-white rounded-xl shadow-lg hidden">
+            <img src="image/wisuda.jpg" alt="Brand Identity" class="w-full h-full object-cover aspect-square rounded-xl" />
+            <div class="portfolio-overlay">
+              <span>Momen Wisuda</span>
+            </div>
+          </div>
+          <!-- Portfolio Item 7 -->
+          <div class="portfolio-item bg-white rounded-xl shadow-lg hidden">
+            <img src="image/tahbis.jpg" alt="Brand Identity" class="w-full h-full object-cover aspect-square rounded-xl" />
+            <div class="portfolio-overlay">
+              <span>Momen Tahbisan</span>
+            </div>
+          </div>
+          <!-- Portfolio Item 7 -->
+          <div class="portfolio-item bg-white rounded-xl shadow-lg hidden">
+            <img src="image/kelu.jpg" alt="Brand Identity" class="w-full h-full object-cover aspect-square rounded-xl" />
+            <div class="portfolio-overlay">
+              <span>Orang Tercinta</span>
+            </div>
+          </div>
+          <!-- Portfolio Item 8 -->
+          <div class="portfolio-item bg-white rounded-xl shadow-lg hidden">
+            <img src="image/wisuda2.jpg" alt="Brand Identity" class="w-full h-full object-cover aspect-square rounded-xl" />
+            <div class="portfolio-overlay">
+              <span>Momen Wisuda</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- View More Portfolio Button -->
+        <a href="#" id="showMoreBtn" class="block mt-4">
+          <div
+            class="bg-white/80 backdrop-blur-lg rounded-2xl p-4 card-hover shadow-xl text-center"
+          >
+            <div class="text-purple-600 font-semibold">
+              <i class="fas fa-plus-circle mr-2"></i>Tampilkan Lebih Banyak 
+            </div>
+          </div>
+        </a>
+
+        <!-- Instagram More Button -->
+        <a href="https://www.instagram.com/kopitamart/" target="_blank" onclick="handleLinkClick('Instagram Portfolio')" class="block mt-4">
+          <div
+            class="bg-white/80 backdrop-blur-lg rounded-2xl p-3 card-hover shadow-xl text-center"
+          >
+            <div class="text-pink-500 font-semibold text-sm">
+              <i class="fab fa-instagram mr-2"></i>Lihat Lebih Banyak di Instagram
+            </div>
+          </div>
+        </a>
+
+        <a href="#" id="showLessBtn" class="block mt-2 hidden">
+          <div
+            class="bg-white/80 backdrop-blur-lg rounded-2xl p-4 card-hover shadow-xl text-center"
+          >
+            <div class="text-purple-600 font-semibold">
+              <i class="fas fa-minus-circle mr-2"></i>Tampilkan Lebih Sedikit
+            </div>
+          </div>
+        </a>
+      </div>
+
+      
+
+      <!-- Contact Form Section -->
+      <div class="mb-8 bg-white/80 backdrop-blur-lg rounded-2xl p-6 shadow-xl">
+        <h2 class="text-green-500 text-xl font-semibold mb-4 text-center">
+          <i class="fas fa-envelope mr-2"></i>Hubungi Kami
+        </h2>
+        <form id="contactForm" onsubmit="sendWhatsApp(event)">
+            <div class="mb-4">
+              <label class="block text-gray-700 text-sm font-semibold mb-2">
+                <i class="fas fa-user mr-1"></i>Nama Lengkap
+              </label>
+              <input
+                type="text"
+                id="nama"
+                required
+                class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent outline-none transition-all"
+                placeholder="Masukkan nama Anda"
+              />
+            </div>
+
+            
+
+            <div class="mb-4">
+              <label class="block text-gray-700 text-sm font-semibold mb-2">
+                <i class="fas fa-briefcase mr-1"></i>Jenis Project
+              </label>
+              <select
+                id="project"
+                required
+                class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent outline-none transition-all"
+              >
+                <option value="">Pilih jenis project</option>
+                <option value="Logo Design">Logo Design</option>
+                <option value="Undangan Digital Vector">Undangan Digital Vector</option>
+                <option value="Undangan Vector">Undangan Vector</option>
+                <option value="Desain Pamflet">Desain Pamflet</option>
+                <option value="Desain Baliho">Desain Baliho</option>
+                <option value="Desain Flyer"> Desain Flyer</option>
+                <option value="Vector"> Vector</option>
+                <option value="Desain Ilustrasi"> Desain Ilustrasi</option>
+                <option value="Desain Karikatur Digital"> Desain Karikatur Digital</option>
+                
+              </select>
+            </div>
+
+            <div class="mb-6">
+              <label class="block text-gray-700 text-sm font-semibold mb-2">
+                <i class="fas fa-comment-alt mr-1"></i>Deskripsi Project
+              </label>
+              <textarea
+                id="message"
+                required
+                rows="4"
+                class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:border-transparent outline-none transition-all resize-none"
+                placeholder="Ceritakan detail project yang Anda inginkan..."
+              ></textarea>
+            </div>
+
+            <button
+              type="submit"
+              class="w-full bg-gradient-to-r from-green-500 to-green-600 text-white font-semibold py-3 px-6 rounded-lg hover:from-green-600 hover:to-green-700 transition-all duration-300 shadow-lg hover:shadow-xl"
+            >
+              <i class="fab fa-whatsapp mr-2"></i>Kirim via WhatsApp
+            </button>
+          </form>
+        </div>
+      </div>
+
+      
+
+      <!-- Footer -->
+    
+
+        <p class="text-white/60 text-sm mb-2">
+          © 2025 Alfrid Kekang. All rights reserved.
+        </p>
+        <p class="text-white/40 text-xs">Made with lots of coffee ☕ </p>
+      </div>
+    </div>
+
+    <!-- Floating Contact Button -->
+    <a
+      href="#contactForm"
+      class="fixed bottom-4 right-4 bg-green-500 text-white p-4 rounded-full shadow-lg hover:bg-green-600 transition-all duration-300 transform hover:scale-105 floating-contact-btn"
+    >
+      <i class="fab fa-whatsapp text-2xl"></i>
+    </a>
+
+    <!-- Image Modal -->
+    <div
+      id="imageModal"
+      class="fixed inset-0 bg-black bg-opacity-75 flex items-center justify-center z-50 hidden"
+    >
+      <div class="relative bg-white p-4 rounded-lg shadow-xl max-w-3xl max-h-screen overflow-auto">
+        <button
+          id="closeModal"
+          class="absolute top-2 right-2 text-gray-800 hover:text-gray-600 text-3xl font-bold leading-none focus:outline-none"
+        >
+          &times;
+        </button>
+        <img id="modalImage" src="" alt="Enlarged Portfolio Item" class="w-full h-auto rounded-lg hidden" />
+        <iframe
+          id="modalVideoPlayer"
+          class="w-full h-auto aspect-video rounded-lg hidden"
+          src=""
+          frameborder="0"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen
+        ></iframe>
+      </div>
+    </div>
+
+    <script>
+      let totalClicks = 0;
+
+      function handleLinkClick(linkName) {
+        totalClicks++;
+        document.getElementById("clickCount").textContent = totalClicks;
+
+        // Add click animation
+        const clickCounter = document.getElementById("clickCounter");
+        clickCounter.classList.add("animate-pulse");
+        setTimeout(() => {
+          clickCounter.classList.remove("animate-pulse");
+        }, 500);
+
+        // Show alert (dalam implementasi nyata, ganti dengan URL sebenarnya)
+        alert(
+          `Mengarahkan ke ${linkName}. \n\nTambahkan URL yang sesuai di atribut href untuk link yang aktual.`
+        );
+
+        // Optional: Track analytics
+        console.log(
+          `Link clicked: ${linkName} at ${new Date().toLocaleString()}`
+        );
+      }
+
+      // Smooth scroll for floating button
+      document.querySelector('.floating-contact-btn').addEventListener('click', function (e) {
+        e.preventDefault();
+        document.querySelector(this.getAttribute('href')).scrollIntoView({
+          behavior: 'smooth'
+        });
+      });
+
+      // Image Modal functionality
+      const imageModal = document.getElementById('imageModal');
+      const modalImage = document.getElementById('modalImage');
+      const modalVideoPlayer = document.getElementById('modalVideoPlayer'); // Added this line
+      const closeModal = document.getElementById('closeModal');
+      const portfolioItems = document.querySelectorAll('.portfolio-item');
+
+      portfolioItems.forEach(item => {
+        item.addEventListener('click', function() {
+          const clickedImageSrc = this.querySelector('img').src;
+          modalImage.src = clickedImageSrc;
+          modalImage.classList.remove('hidden');
+          imageModal.classList.remove('hidden');
+
+          // Check if the clicked item is a video
+          if (this.dataset.youtubeId) {
+            modalVideoPlayer.src = `https://www.youtube.com/embed/${this.dataset.youtubeId}?autoplay=1`;
+            modalVideoPlayer.classList.remove('hidden');
+          } else {
+            modalVideoPlayer.classList.add('hidden');
+          }
+        });
+      });
+
+      closeModal.addEventListener('click', function() {
+        imageModal.classList.add('hidden');
+        modalImage.classList.add('hidden');
+        modalVideoPlayer.src = ''; // Stop video playback
+        modalVideoPlayer.classList.add('hidden');
+      });
+
+      imageModal.addEventListener('click', function(e) {
+        if (e.target === imageModal) {
+          imageModal.classList.add('hidden');
+          modalImage.classList.add('hidden');
+          modalVideoPlayer.src = ''; // Stop video playback
+          modalVideoPlayer.classList.add('hidden');
+        }
+      });
+
+      // Show More Portfolio Items functionality
+      const showMoreBtn = document.getElementById('showMoreBtn');
+      const showLessBtn = document.getElementById('showLessBtn');
+      const hiddenPortfolioItems = document.querySelectorAll('.portfolio-item.hidden');
+
+      showMoreBtn.addEventListener('click', function(e) {
+        e.preventDefault();
+        hiddenPortfolioItems.forEach(item => {
+          item.classList.remove('hidden');
+        });
+        showMoreBtn.classList.add('hidden'); // Hide the button after all items are shown
+        showLessBtn.classList.remove('hidden'); // Show the "Less" button
+      });
+
+      showLessBtn.addEventListener('click', function(e) {
+        e.preventDefault();
+        hiddenPortfolioItems.forEach(item => {
+          item.classList.add('hidden');
+        });
+        showLessBtn.classList.add('hidden'); // Hide the "Less" button after all items are hidden
+        showMoreBtn.classList.remove('hidden'); // Show the "More" button
+      });
+
+      function sendWhatsApp(event) {
+        event.preventDefault();
+
+        const nama = document.getElementById("nama").value;
+        
+        const project = document.getElementById("project").value;
+        const message = document.getElementById("message").value;
+
+        // Format pesan WhatsApp
+        const whatsappMessage = `Halo KOPITAM ART! 👋
+
+Saya ingin konsultasi mengenai project vector art:
+
+📝 *Detail Informasi:*
+• Nama: ${nama}
+• Jenis Project: ${project}
+
+💬 *Deskripsi Project:*
+${message}
+
+Mohon informasi lebih lanjut mengenai harga dan timeline pengerjaan. Terima kasih! 🙏`;
+
+        // Encode pesan untuk URL
+        const encodedMessage = encodeURIComponent(whatsappMessage);
+
+        // Nomor WhatsApp tujuan (ganti dengan nomor aktual)
+        const whatsappNumber = "6282359240042"; // Ganti dengan nomor WhatsApp Anda
+
+        // Buat URL WhatsApp
+        const whatsappURL = `https://wa.me/${whatsappNumber}?text=${encodedMessage}`;
+
+        // Buka WhatsApp
+        window.open(whatsappURL, "_blank");
+
+        // Reset form
+        document.getElementById("contactForm").reset();
+
+        // Show success message
+        alert("Pesan berhasil disiapkan! Anda akan diarahkan ke WhatsApp.");
+      }
+
+      // Add some interactive effects
+      document.addEventListener("DOMContentLoaded", function () {
+        // Add stagger animation to cards
+        const cards = document.querySelectorAll(".card-hover, .portfolio-item");
+        cards.forEach((card, index) => {
+          card.style.animationDelay = `${index * 0.1}s`;
+          card.classList.add("animate-fade-in");
+        });
+
+        // Add parallax effect to background
+        window.addEventListener("scroll", function () {
+          const scrolled = window.pageYOffset;
+          const parallax = document.querySelector(".gradient-bg");
+          const speed = scrolled * 0.5;
+          parallax.style.transform = `translateY(${speed}px)`;
+        });
+      });
+
+      // Add custom CSS animation class
+      const style = document.createElement("style");
+      style.textContent = `
+            @keyframes fade-in {
+                from {
+                    opacity: 0;
+                    transform: translateY(30px);
+                }
+                to {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+            
+            .animate-fade-in {
+                animation: fade-in 0.6s ease-out forwards;
+            }
+        `;
+      document.head.appendChild(style);
+    </script>
+  </body>
+</html>
